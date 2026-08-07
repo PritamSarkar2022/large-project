@@ -1,24 +1,10 @@
 ```
-# Dependency directories
-vendor/
-node_modules/
-
-# Laravel-specific
-bootstrap/cache/
-storage/logs/
-storage/framework/
-public/storage/
-
-# Environment
-.env
-.env.local
-.env.*
-
 # Compiled and build artifacts
 *.pyc
 __pycache__/
 *.o
 *.obj
+*.class
 *.exe
 *.dll
 *.so
@@ -26,10 +12,11 @@ __pycache__/
 *.out
 
 # Dependencies
-.venv/
-venv/
-pip-log.txt
-pipenv.lock
+vendor/
+node_modules/
+.env
+.env.local
+.env.*
 
 # Logs and temp files
 *.log
@@ -40,34 +27,21 @@ pipenv.lock
 # Editors
 .vscode/
 .idea/
-*.swp
-*~
 
 # OS generated files
 .DS_Store
 Thumbs.db
 
-# Coverage reports
-coverage/
-htmlcov/
-.coverage
-
-# Build artifacts
+# Build and distribution
 dist/
 build/
 target/
-.gradle/
-
-# PHP specific
-*.php~
-.htaccess.bak
+.coverage
+coverage/
+htmlcov/
 
 # Cache directories
-.cache/
-.cargo/
-.npm/
-.yarn/
-
-# Testing
-.phpunit.result.cache
+.mypy_cache/
+.pytest_cache/
+.gradle/
 ```
