@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->enum('type', ['campaign', 'gig'])->default('campaign');
-            $table->decimal('min_price', 10, 2)->nullable();
-            $table->decimal('max_price', 10, 2)->nullable();
+            $table->decimal('min_price', 10, 4)->default(0.0010);
+            $table->decimal('max_price', 10, 4)->default(1.0000);
             $table->string('icon')->nullable();
             $table->boolean('is_active')->default(true);
             $table->integer('sort_order')->default(0);
@@ -25,6 +25,7 @@ return new class extends Migration
 
             $table->index(['type', 'is_active']);
             $table->index('slug');
+            $table->index('sort_order');
         });
     }
 
