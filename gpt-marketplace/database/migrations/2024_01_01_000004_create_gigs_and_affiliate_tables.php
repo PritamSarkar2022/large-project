@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('gigs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('category_id')->nullable()->constrained()->onDelete('set null');
             $table->string('title');
             $table->string('slug')->unique();
             $table->text('description');
@@ -34,6 +35,7 @@ return new class extends Migration
             $table->index(['user_id', 'status']);
             $table->index('status');
             $table->index('slug');
+            $table->index('category_id');
         });
 
         // Gig Orders
