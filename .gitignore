@@ -1,32 +1,38 @@
+```
+# Compiled and build artifacts
+*.pyc
+__pycache__/
+*.o
+*.obj
+*.so
+*.a
+*.dll
+*.exe
+*.out
+
 # Dependencies
 vendor/
-
-# Compiled and build artifacts
-*.php~
-*.php.bak
-*.log
-*.tmp
-*.swp
-
-# Environment
+node_modules/
 .env
 .env.local
 .env.*
 
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*.swo
+
 # Editors
 .vscode/
 .idea/
-*.swo
-*.swp
+
+# Coverage reports
+coverage/
+htmlcov/
+.coverage
 
 # OS generated files
 .DS_Store
 Thumbs.db
-
-# Laravel specific (if applicable)
-bootstrap/cache/
-storage/logs/
-storage/framework/cache/
-storage/framework/sessions/
-storage/framework/views/
-public/storage/
+```
