@@ -11,27 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Campaign Categories (Admin-defined with fixed pricing)
-        Schema::create('campaign_categories', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('slug')->unique();
-            $table->text('description')->nullable();
-            $table->decimal('min_price', 10, 2)->default(0.01);
-            $table->decimal('max_price', 10, 2)->default(100);
-            $table->boolean('is_active')->default(true);
-            $table->integer('sort_order')->default(0);
-            $table->timestamps();
-            
-            $table->index('is_active');
-            $table->index('sort_order');
+        // Campaign Categories (Admin-defined with fixed pricing) - RENAMED TO categories
+        // Note: Using 'categories' table for both campaigns and gigs
+        Schema::table('categories', function (Blueprint $table) {
+            // Table already created in separate migration
         });
 
         // PTC Ads (Paid To Click)
         Schema::create('ptc_ads', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Advertiser
-            $table->foreignId('category_id')->constrained('campaign_categories')->onDelete('restrict');
+            $table->foreignId('category_id')->constrained()->onDelete('restrict');
             $table->string('title');
             $table->text('description');
             $table->string('url');
@@ -77,7 +67,7 @@ return new class extends Migration
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Advertiser
-            $table->foreignId('category_id')->constrained('campaign_categories')->onDelete('restrict');
+            $table->foreignId('category_id')->constrained()->onDelete('restrict');
             $table->string('title');
             $table->text('description');
             $table->text('instructions');
@@ -147,6 +137,6 @@ return new class extends Migration
         Schema::dropIfExists('tasks');
         Schema::dropIfExists('ptc_clicks');
         Schema::dropIfExists('ptc_ads');
-        Schema::dropIfExists('campaign_categories');
+        // Note: categories table is dropped in its own migration
     }
 };
