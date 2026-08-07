@@ -4,29 +4,24 @@
 __pycache__/
 *.o
 *.obj
-dist/
-build/
-target/
 
 # Dependencies
-node_modules/
 vendor/
-composer.lock
-.env
-.env.local
-.env.*
+node_modules/
 
 # Logs and temp files
 *.log
 *.tmp
 *.swp
-*.swo
+
+# Environment
+.env
+.env.local
+*.env.*
 
 # Editors
 .vscode/
 .idea/
-*.DS_Store
-Thumbs.db
 
 # Laravel specific
 bootstrap/cache/
@@ -34,13 +29,9 @@ storage/logs/
 storage/framework/cache/
 storage/framework/sessions/
 storage/framework/views/
-public/storage
 
-# Coverage reports
-coverage/
-htmlcov/
-.coverage
-
-# Testing
-.phpunit.result.cache
+# Distribution / Build
+dist/
+build/
+target/
 ```
